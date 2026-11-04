@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Intranet Bomberil{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('personal.mi_perfil') if current_user.is_authenticated else url_for('auth.login') }}">
+            Intranet Bomberil
+        </a>
+        {% if current_user.is_authenticated %}
+        <div class="d-flex">
+            <a class="btn btn-outline-light btn-sm me-2" href="{{ url_for('personal.mi_perfil') }}">Mi perfil</a>
+            {% if current_user.es_admin() %}
+            <a class="btn btn-outline-light btn-sm me-2" href="{{ url_for('personal.listado_personal') }}">Personal (RRHH)</a>
+            {% endif %}
+            <a class="btn btn-outline-light btn-sm me-2" href="{{ url_for('auth.cambiar_password') }}">Cambiar clave</a>
+            <a class="btn btn-light btn-sm" href="{{ url_for('auth.logout') }}">Salir</a>
+        </div>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alert alert-{{ categoria }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block contenido %}{% endblock %}
+</div>
+
+</body>
+</html>

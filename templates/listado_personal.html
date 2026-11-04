@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Personal{% endblock %}
+{% block contenido %}
+<h3 class="mb-3">Personal Activo</h3>
+<table class="table table-striped align-middle bg-white shadow-sm rounded">
+    <thead class="table-dark">
+        <tr>
+            <th>Cédula</th>
+            <th>Nombre</th>
+            <th>Jerarquía</th>
+            <th>Destacamento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in personas %}
+        <tr>
+            <td>{{ p.cedula_identidad }}</td>
+            <td>{{ p.apellido_y_nombre }}</td>
+            <td><span class="badge bg-secondary">{{ p.jerarquia or "-" }}</span></td>
+            <td>{{ p.destacamentos or "-" }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('personal.detalle_personal', personal_id=p.id) }}">Ver</a>
+                <a class="btn btn-sm btn-outline-success" href="{{ url_for('ascensos.registrar_ascenso', personal_id=p.id) }}">Ascenso</a>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('nomina.gestionar_nomina', personal_id=p.id) }}">Movimiento</a>
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('egresos.registrar_egreso', personal_id=p.id) }}">Egreso</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

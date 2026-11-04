@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titulo %}Mi perfil{% endblock %}
+{% block contenido %}
+<h3>Mi ficha de personal</h3>
+<p class="text-muted">Cedula: {{ ficha.cedula_identidad }} — Jerarquia: {{ ficha.jerarquia or "N/D" }}</p>
+
+<form method="POST" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form.apellido_y_nombre.label(class="form-label") }}
+            {{ form.apellido_y_nombre(class="form-control") }}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.sexo.label(class="form-label") }}
+            {{ form.sexo(class="form-control") }}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.fecha_nacimiento.label(class="form-label") }}
+            {{ form.fecha_nacimiento(class="form-control") }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            {{ form.tipo_sangre.label(class="form-label") }}
+            {{ form.tipo_sangre(class="form-control") }}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.no_de_hijos.label(class="form-label") }}
+            {{ form.no_de_hijos(class="form-control") }}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.telefono.label(class="form-label") }}
+            {{ form.telefono(class="form-control") }}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.correo_electronico.label(class="form-label") }}
+            {{ form.correo_electronico(class="form-control") }}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        {{ form.direccion.label(class="form-label") }}
+        {{ form.direccion(class="form-control", rows=2) }}
+    </div>
+
+    <h5 class="mt-4">Datos fisicos y dotacion</h5>
+    <div class="row">
+        <div class="col-md-2 mb-3">{{ form.estatura.label(class="form-label") }}{{ form.estatura(class="form-control") }}</div>
+        <div class="col-md-2 mb-3">{{ form.peso.label(class="form-label") }}{{ form.peso(class="form-control") }}</div>
+        <div class="col-md-2 mb-3">{{ form.talla_pantalon.label(class="form-label") }}{{ form.talla_pantalon(class="form-control") }}</div>
+        <div class="col-md-2 mb-3">{{ form.talla_camisa.label(class="form-label") }}{{ form.talla_camisa(class="form-control") }}</div>
+        <div class="col-md-2 mb-3">{{ form.talla_calzado.label(class="form-label") }}{{ form.talla_calzado(class="form-control") }}</div>
+        <div class="col-md-2 mb-3">{{ form.talla_franela.label(class="form-label") }}{{ form.talla_franela(class="form-control") }}</div>
+    </div>
+
+    <h5 class="mt-4">Expediente</h5>
+    <div class="mb-3">
+        {{ form.expediente_pdf.label(class="form-label") }}
+        {{ form.expediente_pdf(class="form-control") }}
+        {% if ficha.expediente_pdf %}
+            <div class="form-text">Archivo actual: {{ ficha.expediente_pdf }}</div>
+        {% endif %}
+    </div>
+
+    {{ form.submit(class="btn btn-danger") }}
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesion{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <h3 class="mb-3">Iniciar sesion</h3>
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.cedula.label(class="form-label") }}
+                {{ form.cedula(class="form-control") }}
+            </div>
+            <div class="mb-3">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control") }}
+            </div>
+            {{ form.submit(class="btn btn-danger w-100") }}
+        </form>
+    </div>
+</div>
+{% endblock %}

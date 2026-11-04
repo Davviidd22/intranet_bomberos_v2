@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Detalle de Personal{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>{{ ficha.apellido_y_nombre }}</h3>
+    <div>
+        <a class="btn btn-success btn-sm me-2" href="{{ url_for('ascensos.registrar_ascenso', personal_id=ficha.id) }}">Promover / Ascender</a>
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('personal.listado_personal') }}">Volver al listado</a>
+    </div>
+</div>
+
+<table class="table bg-white shadow-sm rounded">
+    <tr><th>Cédula</th><td>{{ ficha.cedula_identidad }}</td></tr>
+    <tr><th>Jerarquía Actual</th><td><span class="badge bg-primary fs-6">{{ ficha.jerarquia or "-" }}</span></td></tr>
+    <tr><th>Destacamento</th><td>{{ ficha.destacamentos or "-" }}</td></tr>
+    <tr><th>Fecha de Ingreso</th><td>{{ ficha.fecha_ingreso_bomberos or "-" }}</td></tr>
+    <tr><th>Años de Servicio</th><td>{{ ficha.anos_de_servicio or "-" }}</td></tr>
+    <tr><th>Nivel Académico UNES</th><td>{{ ficha.nivel_academico_unes or "-" }}</td></tr>
+    <tr><th>Teléfono</th><td>{{ ficha.telefono or "-" }}</td></tr>
+    <tr><th>Correo</th><td>{{ ficha.correo_electronico or "-" }}</td></tr>
+    <tr>
+        <th>Expediente</th>
+        <td>
+            {% if ficha.expediente_pdf %}
+                <a class="btn btn-outline-danger btn-sm" href="{{ url_for('static', filename='uploads/' + ficha.expediente_pdf) }}" target="_blank">Ver PDF Expediente</a>
+            {% else %}
+                <span class="text-muted">Sin expediente cargado</span>
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
+<h4 class="mt-4 mb-3">Historial de Ascensos y Promociones</h4>
+{% if ficha.ascensos %}
+<table class="table table-bordered table-hover bg-white shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Fecha</th>
+            <th>Jerarquía Anterior</th>
+            <th>Nueva Jerarquía</th>
+            <th>N° Resolución / Orden</th>
+            <th>Observaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in ficha.ascensos %}
+        <tr>
+            <td>{{ a.fecha_ascenso.strftime('%d/%m/%Y') if a.fecha_ascenso else '-' }}</td>
+            <td class="text-muted">{{ a.jerarquia_anterior }}</td>
+            <td><strong class="text-success">{{ a.jerarquia_nueva }}</strong></td>
+            <td>{{ a.num_resolucion or '-' }}</td>
+            <td>{{ a.observaciones or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Este funcionario aún no posee registros en su historial de ascensos.</div>
+{% endif %}
+
+{% endblock %}
