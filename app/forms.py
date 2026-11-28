@@ -21,9 +21,22 @@ JERARQUIAS_BOMBERILES = [
 ]
 
 class LoginForm(FlaskForm):
-    cedula = StringField("Cédula", validators=[DataRequired()])
+    email = StringField("Correo electrónico", validators=[DataRequired(), Email(message="Ingresa un correo válido")])
     password = PasswordField("Contraseña", validators=[DataRequired()])
-    submit = SubmitField("Iniciar Sesión")
+    submit = SubmitField("Iniciar sesión")
+
+
+class RegistroForm(FlaskForm):
+    cedula = StringField("Cédula de identidad", validators=[DataRequired(), Length(max=20)])
+    apellido_y_nombre = StringField("Apellido y nombre", validators=[DataRequired(), Length(max=150)])
+    email = StringField("Correo electrónico", validators=[DataRequired(), Email(message="Correo inválido"), Length(max=120)])
+    password = PasswordField("Contraseña", validators=[DataRequired(), Length(min=8, message="Mínimo 8 caracteres")])
+    password_confirmar = PasswordField(
+        "Confirmar contraseña",
+        validators=[DataRequired(), EqualTo("password", message="Las contraseñas no coinciden")],
+    )
+    codigo_institucional = StringField("Código de acceso institucional", validators=[DataRequired()])
+    submit = SubmitField("Crear mi cuenta")
 
 class CambiarPasswordForm(FlaskForm):
     password_actual = PasswordField("Contraseña Actual", validators=[DataRequired()])

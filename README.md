@@ -1,81 +1,100 @@
-# Intranet — Institución Bomberil
+# Intranet — Institución Bomberil (Bomberos Aeronáuticos)
 
-Proyecto base en **Flask + MySQL** con autenticación y seguridad implementadas
-manualmente en Python (sin depender del sistema de auth de un framework como
-Django), para el trabajo especial de grado (TSU).
+Sistema web de gestión administrativa y de Talento Humano desarrollado en **Flask + MySQL/MariaDB**, con autenticación, control de acceso por roles y seguridad implementada en Python para el Trabajo Especial de Grado (TSU).
+
+Diseñado para operar en red local (**LAN**) mediante el servidor WSGI **Waitress**, con identidad visual institucional personalizada.
+
+---
 
 ## Estructura del proyecto
 
-```
-intranet_bomberos/
+```text
+intranet_bomberos_v2/
 ├── app/
-│   ├── __init__.py        # Fábrica de la app, extensiones (db, login, csrf)
-│   ├── models.py          # Usuario, Personal, Nomina, Egreso
-│   ├── forms.py           # Formularios con validación (WTForms)
-│   ├── decorators.py      # @requiere_rol para controlar acceso por rol
-│   ├── utils.py           # Guardado seguro del PDF del expediente
+│   ├── __init__.py            # Fábrica de la aplicación y extensiones (db, login, csrf)
+│   ├── models.py              # Modelos ORM: Usuario, Personal, Ascenso, Nomina, Egreso
+│   ├── forms.py               # Formularios y validaciones con WTForms
+│   ├── decorators.py          # Decorador @requiere_rol para control de acceso por rol
+│   ├── utils.py               # Utilidades y guardado seguro de expedientes PDF
 │   ├── routes/
-│   │   ├── auth.py        # login, logout, cambiar contraseña
-│   │   ├── personal.py    # autoservicio del empleado + listado RRHH
-│   │   ├── nomina.py      # gestión de nómina (solo admin)
-│   │   └── egresos.py     # registro de egresos (solo admin)
-│   └── templates/         # vistas HTML (Bootstrap 5)
-├── config.py               # configuración leída desde variables de entorno
-├── run.py                  # punto de entrada
-├── create_admin.py         # crea las tablas + primer usuario admin
-├── schema.sql               # creación de la base de datos MySQL
-├── requirements.txt
-└── .env.example
+│   │   ├── auth.py            # Inicio de sesión, registro institucional, logout y cambio de clave
+│   │   ├── personal.py        # Autoservicio de perfil y gestión de personal (RRHH)
+│   │   ├── ascensos.py        # Historial y registro de promociones/ascensos
+│   │   ├── nomina.py          # Gestión de movimientos y adscripción de nómina (admin)
+│   │   └── egresos.py         # Registro de egresos y bajas de personal (admin)
+│   └── static/
+│       ├── css/
+│       │   └── intranet.css   # Hoja de estilos institucional (tema azul)
+│       ├── img/
+│       │   └── logo_bomberos.jpg # Escudo institucional
+│       └── uploads/           # Almacenamiento de expedientes digitales en PDF
+├── templates/                 # Vistas HTML con Jinja2 y Bootstrap 5
+├── config.py                  # Configuración del entorno y conexión a MySQL
+├── run.py                     # Punto de entrada de la aplicación
+├── create_admin.py            # Inicialización de tablas y creación del primer administrador
+├── iniciar_intranet.bat       # Script de ejecución en producción local (Waitress LAN)
+├── schema.sql                 # Script SQL de estructura de la base de datos
+├── requirements.txt           # Dependencias del proyecto
+└── .env                       # Variables de entorno (credenciales y claves)
 ```
 
-## Módulos y cómo se relacionan
+---
 
-- **Personal**: ficha base con todos los campos de
-  `DATA_GENERAL_TALENTO_HUMANO.xlsx` (identificación, destacamento,
-  jerarquía, servicio, académico, tallas, contacto, expediente PDF).
-- **Nomina** (movimiento de personal) y **Egreso**: extienden el registro de
-  Personal (relación 1 a 1 por `personal_id`). Nomina NO maneja sueldo ni
-  pagos — la institución no paga la nómina, solo registra a qué nómina de
-  adscripción y cargo pertenece cada persona.
-- **Usuario**: cuenta de acceso ligada a Personal, con rol `admin` o
-  `empleado`. El rol decide qué puede ver/editar cada quien.
+## Módulos y funcionalidades
+
+- **Autenticación y Registro Institucional (`auth`)**:
+  - Inicio de sesión mediante **correo electrónico** y contraseña.
+  - Autoregistro de funcionarios validado mediante **código institucional** suministrado por Recursos Humanos.
+  - Cambio de contraseña para usuarios autenticados.
+- **Gestión de Personal (`personal`)**:
+  - Ficha integral del funcionario (datos personales, jerarquía, destacamento, años de servicio, nivel académico UNES, dotación/tallas, contacto y expediente digital en PDF).
+  - Vista de autoservicio (**Mi perfil**) para actualización de datos y carga de expediente PDF.
+  - Panel administrativo (**Personal RRHH**) para consulta de personal activo y visualización de expedientes.
+- **Historial de Ascensos y Promociones (`ascensos`)**:
+  - Registro cronológico de ascensos de jerarquía (jerarquía anterior, nueva jerarquía, fecha, número de resolución u orden del día y observaciones), asociado 1 a muchos con cada funcionario.
+- **Movimientos de Nómina (`nomina`)**:
+  - Registro de nómina de adscripción, cargo y datos bancarios asociados al funcionario (sin gestión de pagos directos).
+- **Egresos (`egresos`)**:
+  - Registro formal de bajas/egresos de personal con fecha, tipo y motivo.
+
+---
 
 ## Seguridad implementada
 
-- Contraseñas con hash (`pbkdf2:sha256` vía `werkzeug.security`), nunca en
-  texto plano.
-- Sesiones gestionadas por `Flask-Login`.
-- Control de acceso por rol con el decorador propio `@requiere_rol("admin")`.
-- Protección CSRF en todos los formularios (`Flask-WTF`).
-- Consultas a la base de datos siempre vía el ORM (SQLAlchemy), lo que evita
-  la inyección SQL por diseño.
-- Subida de PDF: se valida la extensión y se genera un nombre de archivo
-  nuevo (no el original) para evitar path traversal.
-- Credenciales de MySQL y `SECRET_KEY` fuera del código, en `.env`.
+- **Contraseñas cifradas**: Almacenamiento mediante hash (`pbkdf2:sha256` con `werkzeug.security`).
+- **Gestión de sesiones**: Control de sesiones activas mediante `Flask-Login`.
+- **Control de acceso basado en roles (RBAC)**: Diferenciación entre rol `admin` (RRHH) y `empleado` mediante el decorador `@requiere_rol("admin")`.
+- **Protección CSRF**: Tokens de verificación en todos los formularios (`Flask-WTF`).
+- **Prevención de inyección SQL**: Consultas parametrizadas gestionadas íntegramente mediante el ORM `SQLAlchemy`.
+- **Gestión segura de archivos**: Validación de archivos PDF y almacenamiento controlado en `app/static/uploads/`.
+- **Aislamiento de credenciales**: Configuración sensible (`SECRET_KEY`, credenciales de MySQL y código institucional) gestionada fuera del código fuente mediante `.env`.
 
-## Instalación
+---
 
+## Instalación y puesta en marcha
+
+### 1. Preparar entorno y dependencias
 ```bash
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+venv\Scripts\activate
 pip install -r requirements.txt
-
-cp .env.example .env
-# editar .env con tus credenciales reales de MySQL
-
-mysql -u root -p < schema.sql   # crea la base de datos y el usuario MySQL
-
-python create_admin.py          # crea las tablas y el primer admin
-
-python run.py                   # levanta el servidor de desarrollo
 ```
 
-Luego entra a `http://localhost:5000/login` con la cédula y contraseña del
-administrador que creaste.
+### 2. Configurar variables de entorno y base de datos
+1. Copia `.env.example` a `.env` y configura las credenciales de MySQL/MariaDB, la `SECRET_KEY` y el código de registro institucional.
+2. Crea la base de datos en MySQL (desde consola o phpMyAdmin):
+   ```bash
+   mysql -u root -p < schema.sql
+   ```
+3. Inicializa las tablas y crea el usuario administrador:
+   ```bash
+   python create_admin.py
+   ```
 
-## Pendiente por definir contigo
+### 3. Ejecución en red local (LAN)
+- **Modo producción local (recomendado):** Ejecuta `iniciar_intranet.bat` para levantar el servidor WSGI **Waitress** escuchando en `0.0.0.0:5000`.
+- **Modo desarrollo:** Ejecuta `python run.py`.
 
-- Catálogo cerrado de valores para `tipo_egreso` (renuncia, jubilación,
-  destitución, fallecimiento, etc.) si tu institución maneja una lista fija.
-- Si el administrador (RRHH) también debe poder editar la ficha de
-  Personal directamente, o solo el propio empleado vía autoservicio.
+### 4. Acceso desde equipos en la red
+- **En el servidor local:** `http://127.0.0.1:5000/login`
+- **Desde otros equipos o dispositivos móviles en la misma LAN:** `http://<IP_DEL_SERVIDOR>:5000/login` (asegurando que el puerto TCP `5000` esté permitido en el Firewall de Windows en red privada).

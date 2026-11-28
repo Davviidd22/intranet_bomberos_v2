@@ -1,21 +1,37 @@
 {% extends "base.html" %}
-{% block titulo %}Iniciar sesion{% endblock %}
+{% block titulo %}Iniciar sesión{% endblock %}
 {% block contenido %}
 <div class="row justify-content-center">
     <div class="col-md-4">
-        <h3 class="mb-3">Iniciar sesion</h3>
-        <form method="POST" novalidate>
-            {{ form.hidden_tag() }}
-            <div class="mb-3">
-                {{ form.cedula.label(class="form-label") }}
-                {{ form.cedula(class="form-control") }}
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-3 text-center">Iniciar sesión</h3>
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label") }}
+                        {{ form.email(class="form-control", placeholder="correo@ejemplo.com") }}
+                        {% for error in form.email.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label") }}
+                        {{ form.password(class="form-control") }}
+                        {% for error in form.password.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {{ form.submit(class="btn btn-primary w-100") }}
+                </form>
+
+                <hr>
+                <div class="text-center">
+                    <span class="text-muted small">¿Aún no tienes cuenta?</span><br>
+                    <a href="{{ url_for('auth.registro') }}" class="text-decoration-none fw-bold">Regístrate aquí</a>
+                </div>
             </div>
-            <div class="mb-3">
-                {{ form.password.label(class="form-label") }}
-                {{ form.password(class="form-control") }}
-            </div>
-            {{ form.submit(class="btn btn-danger w-100") }}
-        </form>
+        </div>
     </div>
 </div>
 {% endblock %}

@@ -3,15 +3,15 @@
 {% block contenido %}
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <div class="card shadow-sm">
-            <div class="card-header bg-danger text-white">
+        <div class="card card-intranet shadow-sm">
+            <div class="card-header bg-intranet">
                 <h4 class="mb-0">Promoción / Ascenso de Personal</h4>
             </div>
             <div class="card-body">
                 <h5 class="card-title">{{ funcionario.apellido_y_nombre }}</h5>
                 <p class="text-muted mb-4">
                     <strong>Cédula:</strong> {{ funcionario.cedula_identidad }} | 
-                    <strong>Jerarquía Actual:</strong> <span class="badge bg-secondary">{{ funcionario.jerarquia or 'Sin asignar' }}</span>
+                    <strong>Jerarquía Actual:</strong> <span class="badge bg-intranet-badge">{{ funcionario.jerarquia or 'Sin asignar' }}</span>
                 </p>
 
                 <form method="POST" novalidate>
@@ -40,7 +40,7 @@
 
                     <div class="d-flex justify-content-between">
                         <a class="btn btn-secondary" href="{{ url_for('personal.listado_personal') }}">Cancelar</a>
-                        {{ form.submit(class="btn btn-success") }}
+                        {{ form.submit(class="btn btn-primary") }}
                     </div>
                 </form>
             </div>

@@ -1,0 +1,67 @@
+:root {
+    --azul-principal: #0d47a1;
+    --azul-oscuro: #082f6b;
+    --azul-acento: #1976d2;
+    --azul-borde: #1565c0;
+    --azul-suave: #e3f2fd;
+    --fondo-pagina: #f4f7fb;
+    --texto-oscuro: #1e293b;
+}
+
+body.intranet-body {
+    background-color: var(--fondo-pagina);
+    color: var(--texto-oscuro);
+}
+
+/* Barra de navegación y encabezados institucionales */
+.navbar-intranet,
+.bg-intranet {
+    background: linear-gradient(90deg, var(--azul-oscuro) 0%, var(--azul-principal) 100%) !important;
+    color: #ffffff !important;
+}
+
+.navbar-brand img {
+    object-fit: contain;
+}
+
+/* Botones principales y de contorno azul */
+.btn-primary,
+.btn-intranet {
+    background-color: var(--azul-acento) !important;
+    border-color: var(--azul-borde) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-intranet:hover {
+    background-color: var(--azul-oscuro) !important;
+    border-color: var(--azul-oscuro) !important;
+}
+
+.btn-outline-intranet {
+    color: var(--azul-principal) !important;
+    border-color: var(--azul-acento) !important;
+    background-color: transparent;
+}
+
+.btn-outline-intranet:hover {
+    background-color: var(--azul-acento) !important;
+    color: #ffffff !important;
+}
+
+/* Tarjetas y tablas */
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.table thead.table-intranet th {
+    background-color: var(--azul-principal) !important;
+    color: #ffffff !important;
+    border-color: var(--azul-borde) !important;
+}
+
+.badge.bg-intranet-badge {
+    background-color: var(--azul-acento, #1976d2) !important;
+    color: #ffffff !important;
+}

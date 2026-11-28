@@ -1,15 +1,21 @@
 {% extends "base.html" %}
 {% block titulo %}Registrar egreso{% endblock %}
 {% block contenido %}
-<h3>Registrar egreso — {{ ficha.apellido_y_nombre }}</h3>
-<form method="POST" novalidate>
-    {{ form.hidden_tag() }}
-    <div class="row">
-        <div class="col-md-6 mb-3">{{ form.fecha_egreso.label(class="form-label") }}{{ form.fecha_egreso(class="form-control") }}</div>
-        <div class="col-md-6 mb-3">{{ form.tipo_egreso.label(class="form-label") }}{{ form.tipo_egreso(class="form-control") }}</div>
+<div class="card card-intranet shadow-sm">
+    <div class="card-header bg-intranet">
+        <h4 class="mb-0">Registrar egreso — {{ ficha.apellido_y_nombre }}</h4>
     </div>
-    <div class="mb-3">{{ form.motivo_egreso.label(class="form-label") }}{{ form.motivo_egreso(class="form-control", rows=3) }}</div>
-    <div class="mb-3">{{ form.observaciones.label(class="form-label") }}{{ form.observaciones(class="form-control", rows=2) }}</div>
-    {{ form.submit(class="btn btn-danger") }}
-</form>
+    <div class="card-body">
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="row">
+                <div class="col-md-6 mb-3">{{ form.fecha_egreso.label(class="form-label") }}{{ form.fecha_egreso(class="form-control") }}</div>
+                <div class="col-md-6 mb-3">{{ form.tipo_egreso.label(class="form-label") }}{{ form.tipo_egreso(class="form-control") }}</div>
+            </div>
+            <div class="mb-3">{{ form.motivo_egreso.label(class="form-label") }}{{ form.motivo_egreso(class="form-control", rows=3) }}</div>
+            <div class="mb-3">{{ form.observaciones.label(class="form-label") }}{{ form.observaciones(class="form-control", rows=2) }}</div>
+            {{ form.submit(class="btn btn-danger") }}
+        </form>
+    </div>
+</div>
 {% endblock %}

@@ -3,14 +3,17 @@ from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 from app import db, login_manager
 
+
 class Usuario(UserMixin, db.Model):
     __tablename__ = "usuarios"
 
     id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(120), unique=True, nullable=False, index=True)
     cedula = db.Column(db.String(20), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
-    rol = db.Column(db.String(20), nullable=False, default="bombero")
-    activo = db.Column(db.Boolean, default=True)
+    rol = db.Column(db.String(20), nullable=False, default="empleado")
+    activo = db.Column(db.Boolean, default=True, nullable=False)
+    fecha_creacion = db.Column(db.DateTime, default=datetime.utcnow)
 
     personal = db.relationship("Personal", backref="usuario", uselist=False, cascade="all, delete-orphan")
 
@@ -23,6 +26,7 @@ class Usuario(UserMixin, db.Model):
     def es_admin(self):
         return self.rol == "admin"
 
+
 @login_manager.user_loader
 def load_user(user_id):
     return Usuario.query.get(int(user_id))
@@ -32,7 +36,7 @@ class Personal(db.Model):
     __tablename__ = "personal"
 
     id = db.Column(db.Integer, primary_key=True)
-    usuario_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), unique=True)
+    usuario_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), unique=True, nullable=True)
     cedula_identidad = db.Column(db.String(20), unique=True, nullable=False)
     apellido_y_nombre = db.Column(db.String(150), nullable=False)
     sexo = db.Column(db.String(10))
